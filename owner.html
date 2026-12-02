@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard | StudentStay</title>
+
+    <link rel="stylesheet" href="owner.css">
+<script src="sql-wasm.js"></script>
+<script src="wasm-base64.js"></script>
+<script src="assets/js/db.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= Header ================= -->
+    <header class="ow-header">
+        <a class="ow-brand" href="index.html">
+            <img src="studentstay-logo.png" alt="StudentStay logo">
+            <div>
+                <strong>Student<span>Stay</span></strong>
+                <small>Owner Dashboard</small>
+            </div>
+        </a>
+
+        <nav class="ow-nav">
+            <a href="index.html">Home</a>
+            <a href="lodges.html">Lodges</a>
+            <a href="track.html">Track</a>
+            <button type="button" class="ow-logout" id="ownerLogout" style="display:none;">
+                Logout
+            </button>
+        </nav>
+    </header>
+
+    <!-- ================= Owner login ================= -->
+    <section class="ow-login" id="ownerLogin">
+        <h1>Owner Login</h1>
+        <p class="ow-subtitle">
+            Only the lodge owner can see student requests and approve them.
+        </p>
+
+        <form id="ownerLoginForm">
+            <div class="ow-field">
+                <label for="ownerUsername">Username</label>
+                <input type="text" id="ownerUsername" placeholder="Enter owner username" required>
+            </div>
+
+            <div class="ow-field">
+                <label for="ownerPassword">Password</label>
+                <input type="password" id="ownerPassword" placeholder="Enter owner password" required>
+            </div>
+
+            <button type="submit" class="ow-primary">Login</button>
+
+            <p class="ow-message" id="ownerLoginMessage"></p>
+        </form>
+    </section>
+
+    <!-- ================= Dashboard ================= -->
+    <main class="ow-dashboard" id="ownerDashboard">
+
+        <section class="ow-hero">
+            <div>
+                <p class="ow-eyebrow">LODGE OWNER</p>
+                <h1>Student Requests</h1>
+                <p class="ow-subtitle" id="ownerWelcome"></p>
+            </div>
+
+            <div class="ow-summary" id="ownerSummary">
+                <div>
+                    <strong id="owTotal">0</strong>
+                    <span>Total</span>
+                </div>
+                <div>
+                    <strong id="owPending">0</strong>
+                    <span>Pending</span>
+                </div>
+                <div>
+                    <strong id="owApproved">0</strong>
+                    <span>Approved</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="ow-panel">
+            <div class="ow-panel-head">
+                <h2>Booking Requests</h2>
+
+                <div class="ow-tools">
+                    <select id="ownerLodgeFilter">
+                        <option value="">All lodges</option>
+                    </select>
+                    <button type="button" class="ow-refresh" id="ownerRefresh">
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="ow-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Student</th>
+                            <th>Roll No</th>
+                            <th>Phone</th>
+                            <th>Lodge</th>
+                            <th>Room</th>
+                            <th>Visit Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ownerBookingsBody">
+                        <tr>
+                            <td colspan="9" class="ow-empty">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="ow-toast" id="ownerToast"></div>
+
+    <script src="owner.js"></script>
+
+</body>
+</html>

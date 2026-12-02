@@ -1,0 +1,388 @@
+/* =====================================================================
+   owner.css
+   Styles for the lodge owner dashboard (owner.html).
+   ===================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #0a192f;
+    color: #e6f1ff;
+}
+
+/* ---------- Header ---------- */
+.ow-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 32px;
+    background: rgba(10, 25, 47, 0.95);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    flex-wrap: wrap;
+}
+
+.ow-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.ow-brand img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.ow-brand strong {
+    display: block;
+    font-size: 20px;
+}
+
+.ow-brand strong span {
+    color: #38bdf8;
+}
+
+.ow-brand small {
+    color: #8ba3c7;
+    font-size: 12px;
+}
+
+.ow-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.ow-nav a {
+    color: #cfe3ff;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.ow-nav a:hover {
+    color: #38bdf8;
+}
+
+.ow-logout {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    background: transparent;
+    color: #38bdf8;
+    cursor: pointer;
+}
+
+.ow-logout:hover {
+    background: rgba(56, 189, 248, 0.12);
+}
+
+/* ---------- Login card ---------- */
+.ow-login {
+    width: min(420px, 92%);
+    margin: 80px auto;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 20px;
+    padding: 36px;
+}
+
+.ow-login h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.ow-subtitle {
+    color: #a9c1e0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.ow-field {
+    margin-top: 20px;
+}
+
+.ow-field label {
+    display: block;
+    font-size: 13px;
+    color: #8ba3c7;
+    margin-bottom: 6px;
+}
+
+.ow-field input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(10, 25, 47, 0.85);
+    color: #e6f1ff;
+    font-size: 15px;
+}
+
+.ow-field input:focus {
+    outline: 2px solid #38bdf8;
+}
+
+.ow-primary {
+    width: 100%;
+    margin-top: 24px;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: #facc15;
+    color: #0a192f;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.ow-primary:hover {
+    background: #fde047;
+}
+
+.ow-message {
+    margin-top: 14px;
+    min-height: 18px;
+    font-size: 14px;
+    color: #ff6b6b;
+}
+
+/* ---------- Dashboard ---------- */
+.ow-dashboard {
+    display: none;
+    width: min(1200px, 94%);
+    margin: 40px auto 80px;
+}
+
+.ow-dashboard.show {
+    display: block;
+}
+
+.ow-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.ow-eyebrow {
+    color: #facc15;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.ow-hero h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    margin-bottom: 8px;
+}
+
+.ow-summary {
+    display: flex;
+    gap: 14px;
+}
+
+.ow-summary div {
+    min-width: 96px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    text-align: center;
+}
+
+.ow-summary strong {
+    display: block;
+    font-size: 24px;
+    color: #38bdf8;
+}
+
+.ow-summary span {
+    font-size: 12px;
+    color: #8ba3c7;
+}
+
+/* ---------- Table panel ---------- */
+.ow-panel {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.ow-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.ow-panel-head h2 {
+    font-size: 20px;
+}
+
+.ow-tools {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ow-tools select,
+.ow-refresh {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(10, 25, 47, 0.85);
+    color: #e6f1ff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.ow-refresh:hover {
+    border-color: #38bdf8;
+}
+
+.ow-table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+    white-space: nowrap;
+}
+
+th {
+    color: #8ba3c7;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+tbody tr:hover {
+    background: rgba(56, 189, 248, 0.06);
+}
+
+.ow-empty {
+    text-align: center;
+    color: #8ba3c7;
+    padding: 28px 14px;
+}
+
+/* ---------- Status + actions ---------- */
+.ow-status {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ow-status.pending {
+    background: rgba(250, 204, 21, 0.16);
+    color: #facc15;
+}
+
+.ow-status.approved {
+    background: rgba(34, 255, 101, 0.14);
+    color: #22ff65;
+}
+
+.ow-status.rejected {
+    background: rgba(255, 107, 107, 0.16);
+    color: #ff6b6b;
+}
+
+.ow-status.cancelled {
+    background: rgba(160, 174, 192, 0.16);
+    color: #a0aec0;
+}
+
+.ow-action {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+.ow-approve {
+    background: rgba(34, 255, 101, 0.16);
+    color: #22ff65;
+}
+
+.ow-reject {
+    background: rgba(255, 107, 107, 0.16);
+    color: #ff6b6b;
+}
+
+.ow-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Toast ---------- */
+.ow-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: #12263f;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #e6f1ff;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+}
+
+.ow-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ow-toast.error {
+    border-color: rgba(255, 107, 107, 0.6);
+    color: #ff6b6b;
+}
+
+@media (max-width: 640px) {
+    .ow-header {
+        padding: 16px 20px;
+    }
+
+    .ow-login {
+        margin: 40px auto;
+        padding: 26px;
+    }
+
+    .ow-panel {
+        padding: 16px;
+    }
+}

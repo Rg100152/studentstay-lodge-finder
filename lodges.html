@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="lodges.css">
+<script src="sql-wasm.js"></script>
+<script src="wasm-base64.js"></script>
+<script src="assets/js/db.js"></script>
+</head>
+<body>
+    <section class="dashboard" id="lodges">
+  <div class="lodge-grid">
+    <article class="lodge-card"data-single="1200"data-double="1500"data-triple="2000">
+        <div class="lodge-image">
+          <img src="Deepak Lodge.jpg" alt="Deepak Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Deepak Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1200</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Deepak.html">View Details </a></button>
+          </div>
+        </div>
+    </article>  
+    <article class="lodge-card"data-single="1500"data-double="2000"data-triple="2500"> 
+         <div class="lodge-image">
+          <img src="Divyanand Lodge.jpg" alt="Divyanand Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Divyanand Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1500</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Divyanand.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1200"data-double="1500"data-triple="2000">
+         <div class="lodge-image">
+          <img src="Havaldar Lodge.jpg" alt="Havaldar Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Havaldar Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1200</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Havaldar.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1500"data-double="2000"data-triple="2300">
+         <div class="lodge-image">
+          <img src="Ma Sharda Lodge.jpg" alt="Ma Sharda Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Ma Sharda Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1500</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Masharda.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1700"data-double="2000"data-flat="3000">
+         <div class="lodge-image">
+          <img src="Naina Lodge.jpg" alt="Naina Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Naina Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1700</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Naina.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1500">
+         <div class="lodge-image">
+          <img src="Om Lodge.jpg" alt="Om Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Om Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1500</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Om.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1600"data-double="2000"data-triple="2500">
+         <div class="lodge-image">
+          <img src="Pankaj Lodge.jpg" alt="Pankaj Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Pankaj Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1600</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Pankaj.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1500"data-double="1800"data-triple="2300">
+         <div class="lodge-image">
+          <img src="Prabhu Lodge.jpg" alt="Prabhu Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Prabhu Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1500</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Prabhu.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1550">
+         <div class="lodge-image">
+          <img src="Purvanchal dhaba lodge.jpg" alt="Purvanchal Dhaba Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Purvanchal Dhaba Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1550</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Dhaba.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1500"data-double="2000"data-triple="2300">
+         <div class="lodge-image">
+          <img src="Radheshyam Lodge.jpeg" alt="Radheshyam Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Radheshyam Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1500</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Radheshyam.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1500"data-double="2000"data-triple="2500">
+         <div class="lodge-image">
+          <img src="Ramchandra Lodge.jpg" alt="Ram Chandra Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Ram Chandra Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1500</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Ramchandra.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1600"data-double="2500">
+         <div class="lodge-image">
+          <img src="Sahab Raj Singh Lodge.jpg" alt="Sahab Raj Singh Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Sahab Raj Singh Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1600</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Sahab.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1500"data-double="2000">
+         <div class="lodge-image">
+          <img src="Shreya Lodge.jpg" alt="Shreya Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Shreya Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1500</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Shreya.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+    <article class="lodge-card"data-single="1500"data-double="2000"data-triple="2500">
+         <div class="lodge-image">
+          <img src="Yadav Lodge.jpg" alt="Yadav Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Yadav Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs1500</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Yadav.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+        <article class="lodge-card"data-single="2000"data-double="2500">
+         <div class="lodge-image">
+          <img src="Anshika Lodge.jpeg" alt="Anshika Lodge">
+          <span class="verified"> Verified</span> 
+        </div>
+        <div class="card-body">
+          <h3>Anshika Lodge</h3>
+          <div class="price-line">
+            <div><strong>Rs2000</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <button><a href="Anshika.html">View Details </a></button>
+          </div>
+        </div>
+    </article>
+   </div> 
+   </section>
+   <script src="lodges.js"></script>
+   <script src="booking.js"></script>
+</body>
+</html>

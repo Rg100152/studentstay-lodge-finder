@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | StudentStay</title>
+
+    <link rel="stylesheet" href="admin.css">
+<script src="sql-wasm.js"></script>
+<script src="wasm-base64.js"></script>
+<script src="assets/js/db.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= Header ================= -->
+    <header class="admin-header">
+        <a class="admin-brand" href="index.html" style="text-decoration:none;color:inherit;">
+            <img src="studentstay-logo.png" alt="StudentStay logo">
+            <div>
+                <strong>Student<span>Stay</span></strong>
+                <small>Admin Panel</small>
+            </div>
+        </a>
+
+        <div class="header-actions" id="headerActions" style="display:none;">
+            <span class="welcome-text" id="welcomeText"></span>
+            <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <!-- ================= Admin login ================= -->
+    <section class="login-card" id="loginCard">
+
+        <h1>Admin Login</h1>
+        <p class="subtitle">Only the lodge administrator can open this page</p>
+
+        <form id="adminLoginForm">
+
+            <div class="field">
+                <label for="adminUsername">Username</label>
+                <input type="text" id="adminUsername" placeholder="Enter admin username" required>
+            </div>
+
+            <div class="field">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+            </div>
+
+            <button type="submit" class="primary-btn">Login</button>
+
+            <p class="message" id="loginMessage"></p>
+
+        </form>
+
+        <a class="back-link" href="index.html"> Back to Home</a>
+
+    </section>
+
+    <!-- ================= Dashboard ================= -->
+    <main class="dashboard" id="dashboard">
+
+        <!-- Statistic cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Students</span>
+                <strong id="statStudents">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Total Bookings</span>
+                <strong id="statBookings">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Pending Bookings</span>
+                <strong id="statPending">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Approved Bookings</span>
+                <strong id="statApproved">0</strong>
+            </div>
+        </section>
+
+        <!-- Bookings table -->
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Booking Requests</h2>
+                <button type="button" class="refresh-btn" id="refreshBtn">Refresh</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Student</th>
+                            <th>Roll No</th>
+                            <th>Phone</th>
+                            <th>Lodge</th>
+                            <th>Room</th>
+                            <th>Visit Date</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsBody">
+                        <tr><td colspan="11" class="empty-row">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Students table -->
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Registered Students</h2>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Roll No</th>
+                            <th>Email</th>
+                            <th>Registered On</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsBody">
+                        <tr><td colspan="5" class="empty-row">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Small popup message at the bottom right -->
+    <div class="toast" id="toast"></div>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

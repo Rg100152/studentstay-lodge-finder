@@ -1,0 +1,372 @@
+/* =====================================================================
+   admin.css
+   Styles for the admin login page and dashboard.
+   ===================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+
+    background:
+        radial-gradient(circle at top left, #14213d, transparent 40%),
+        radial-gradient(circle at bottom right, #3a0ca3, transparent 40%),
+        #050816;
+
+    padding: 26px 18px 50px;
+}
+
+.admin-header {
+    max-width: 1180px;
+    margin: 0 auto 26px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-brand img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #0b1226;
+}
+
+.admin-brand strong {
+    display: block;
+    font-size: 20px;
+}
+
+.admin-brand strong span {
+    color: #00eaff;
+}
+
+.admin-brand small {
+    color: #9aa4c2;
+    font-size: 12px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.welcome-text {
+    color: #9aa4c2;
+    font-size: 14px;
+}
+
+.logout-btn {
+    padding: 9px 18px;
+
+    border: 1px solid #ff0080;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #ff6bb5;
+
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.logout-btn:hover {
+    background: #ff0080;
+    color: #ffffff;
+}
+
+/* ---------- Login card ---------- */
+.login-card {
+    width: 400px;
+    max-width: 100%;
+    margin: 70px auto 0;
+
+    padding: 32px;
+
+    background: rgba(10, 15, 35, 0.95);
+    border: 1px solid #00eaff;
+    border-radius: 18px;
+
+    box-shadow: 0 0 24px rgba(0, 234, 255, 0.25);
+}
+
+.login-card h1 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.login-card p.subtitle {
+    text-align: center;
+    color: #9aa4c2;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    color: #dddddd;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px 14px;
+
+    background: #11182e;
+    border: 1px solid #39415e;
+    border-radius: 9px;
+
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.field input:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 8px rgba(0, 234, 255, 0.35);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 13px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(90deg, #00eaff, #ff0080);
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.message {
+    min-height: 18px;
+    margin-top: 14px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.back-link {
+    display: block;
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    color: #7fe9ff;
+    text-decoration: none;
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: none;
+}
+
+.dashboard.show {
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.stat-card {
+    padding: 20px;
+
+    background: rgba(12, 18, 38, 0.9);
+    border: 1px solid #2a3355;
+    border-radius: 14px;
+}
+
+.stat-card span {
+    display: block;
+    color: #9aa4c2;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.stat-card strong {
+    font-size: 30px;
+    color: #00eaff;
+}
+
+.panel {
+    margin-bottom: 26px;
+    padding: 20px;
+
+    background: rgba(12, 18, 38, 0.9);
+    border: 1px solid #2a3355;
+    border-radius: 14px;
+}
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.panel-head h2 {
+    font-size: 19px;
+}
+
+.refresh-btn {
+    padding: 8px 16px;
+
+    border: 1px solid #00eaff;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #00eaff;
+
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.refresh-btn:hover {
+    background: #00eaff;
+    color: #050816;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid #2a3355;
+}
+
+th {
+    color: #9aa4c2;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td.wrap {
+    white-space: normal;
+    min-width: 160px;
+    color: #c8cfe6;
+}
+
+.status-select {
+    padding: 7px 9px;
+
+    background: #11182e;
+    border: 1px solid #39415e;
+    border-radius: 7px;
+
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.delete-btn {
+    padding: 6px 12px;
+
+    border: 1px solid #ff4d6d;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #ff8095;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #ff4d6d;
+    color: #ffffff;
+}
+
+.empty-row {
+    text-align: center;
+    color: #9aa4c2;
+    padding: 22px 0;
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+
+    max-width: 320px;
+    padding: 13px 18px;
+
+    border-radius: 10px;
+
+    background: #11182e;
+    border: 1px solid #00eaff;
+    color: #ffffff;
+
+    font-size: 14px;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: 0.3s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.error {
+    border-color: #ff4d6d;
+    color: #ff8095;
+}
+
+@media (max-width: 520px) {
+    .login-card {
+        margin-top: 30px;
+        padding: 24px 20px;
+    }
+}

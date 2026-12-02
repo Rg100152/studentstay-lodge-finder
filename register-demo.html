@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Demo | StudentStay</title>
+<script src="sql-wasm.js"></script>
+<script src="wasm-base64.js"></script>
+<script src="assets/js/db.js"></script>
+</head>
+<body>
+
+<h1>Register Demo (SQL.js backend flow)</h1>
+
+<form id="registerForm">
+    <p><input type="text" id="fullName" placeholder="Full Name" required></p>
+    <p>
+        <select id="studentYear" required>
+            <option value="">Select Year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+        </select>
+    </p>
+    <p><input type="text" id="rollNumber" placeholder="Roll Number"></p>
+    <p><input type="email" id="email" placeholder="Email" required></p>
+    <p><input type="password" id="password" placeholder="Password" required></p>
+    <p><button type="submit">Register</button></p>
+</form>
+
+<p id="msg"></p>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+    var fullName = document.getElementById("fullName").value.trim();
+    var year = document.getElementById("studentYear").value;
+    var rollNo = document.getElementById("rollNumber").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var password = document.getElementById("password").value;
+    var msg = document.getElementById("msg");
+
+    if (!fullName || !year || !email || !password) {
+        msg.textContent = "Please fill all required fields.";
+        return;
+    }
+    if (year === "1st Year") {
+        rollNo = "N/A";
+    } else if (!rollNo) {
+        msg.textContent = "Roll Number is required for " + year + " students.";
+        return;
+    }
+
+    await window.studentStayDbReady;
+    var r = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: fullName, year: year, roll_no: rollNo, email: email, password: password })
+    });
+    var data = await r.json();
+    msg.textContent = data.message || (data.success ? "Saved to SQL." : "Failed.");
+    if (data.success) {
+        document.getElementById("registerForm").reset();
+    }
+});
+</script>
+
+<p><a href="database.html">Open Database Viewer</a></p>
+
+</body>
+</html>

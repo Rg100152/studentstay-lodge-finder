@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Viewer | StudentStay</title>
+    <link rel="stylesheet" href="admin.css">
+<script src="sql-wasm.js"></script>
+<script src="wasm-base64.js"></script>
+<script src="assets/js/db.js"></script>
+</head>
+<body>
+
+<header class="admin-header">
+    <a class="admin-brand" href="index.html" style="text-decoration:none;color:inherit;">
+        <img src="studentstay-logo.png" alt="StudentStay logo">
+        <div>
+            <strong>Student<span>Stay</span></strong>
+            <small>Database Viewer</small>
+        </div>
+    </a>
+</header>
+
+<main class="dashboard" style="display:block;">
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Registered Students</h2>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Year</th>
+                    <th>Roll No</th>
+                    <th>Email</th>
+                    <th>Created On</th>
+                </tr>
+            </thead>
+            <tbody id="dbStudentsBody">
+                <tr><td colspan="6" class="empty-row">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Booking Records</h2>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Booking ID</th>
+                    <th>Student</th>
+                    <th>Roll No</th>
+                    <th>Phone</th>
+                    <th>Lodge</th>
+                    <th>Visit Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="dbBookingsBody">
+                <tr><td colspan="8" class="empty-row">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Live SQL Console</h2>
+    </div>
+    <div style="padding:16px;">
+        <textarea id="dbSqlInput" rows="4" style="width:100%;font-family:monospace;" placeholder="SELECT * FROM students;"></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="primary-btn" id="dbRunSql">Run Query</button>
+            <button type="button" class="primary-btn" id="dbExport">Export Database</button>
+            <button type="button" class="primary-btn" id="dbImport">Import Database</button>
+            <button type="button" class="primary-btn" id="dbReset">Reset Database</button>
+            <input type="file" id="dbImportFile" accept=".sql" style="display:none;">
+        </div>
+        <div id="dbSqlOutput" style="margin-top:12px;overflow:auto;"></div>
+    </div>
+</section>
+
+</main>
+
+<script src="database.js"></script>
+</body>
+</html>

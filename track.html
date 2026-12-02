@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Booking | StudentStay</title>
+
+    <link rel="stylesheet" href="track.css">
+<script src="sql-wasm.js"></script>
+<script src="wasm-base64.js"></script>
+<script src="assets/js/db.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= Header ================= -->
+    <header class="tk-header">
+        <a class="tk-brand" href="index.html">
+            <img src="studentstay-logo.png" alt="StudentStay logo">
+            <div>
+                <strong>Student<span>Stay</span></strong>
+                <small>Booking Tracker</small>
+            </div>
+        </a>
+
+        <nav class="tk-nav">
+            <a href="index.html">Home</a>
+            <a href="lodges.html">Lodges</a>
+            <a href="mybookings.html">My Bookings</a>
+            <a href="owner.html">Owner</a>
+        </nav>
+    </header>
+
+    <!-- ================= Main ================= -->
+    <main class="tk-main">
+
+        <section class="tk-hero">
+            <p class="tk-eyebrow">LIVE STATUS</p>
+            <h1>Track Your Booking</h1>
+            <p class="tk-subtitle">
+                Enter the Booking ID you received (for example BK-101),
+                your phone number, or your university roll number.
+            </p>
+
+            <form class="tk-form" id="trackForm">
+                <input type="text" id="trackQuery"
+                       placeholder="BK-101 or your roll number" required>
+                <button type="submit" id="trackBtn">Check Status</button>
+            </form>
+
+            <p class="tk-message" id="trackMessage"></p>
+        </section>
+
+        <section class="tk-results" id="trackResults"></section>
+
+    </main>
+
+    <script src="track.js"></script>
+
+</body>
+</html>

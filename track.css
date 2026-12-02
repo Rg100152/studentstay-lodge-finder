@@ -1,0 +1,241 @@
+/* =====================================================================
+   track.css
+   Styles for the booking status tracker (track.html).
+   ===================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #0a192f;
+    color: #e6f1ff;
+}
+
+/* ---------- Header ---------- */
+.tk-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 32px;
+    background: rgba(10, 25, 47, 0.95);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    flex-wrap: wrap;
+}
+
+.tk-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.tk-brand img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.tk-brand strong {
+    display: block;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+}
+
+.tk-brand strong span {
+    color: #38bdf8;
+}
+
+.tk-brand small {
+    color: #8ba3c7;
+    font-size: 12px;
+}
+
+.tk-nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.tk-nav a {
+    color: #cfe3ff;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.tk-nav a:hover {
+    color: #38bdf8;
+}
+
+/* ---------- Layout ---------- */
+.tk-main {
+    width: min(900px, 92%);
+    margin: 60px auto;
+}
+
+.tk-hero {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 20px;
+    padding: 40px;
+    backdrop-filter: blur(12px);
+}
+
+.tk-eyebrow {
+    color: #facc15;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.tk-hero h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 12px;
+}
+
+.tk-subtitle {
+    color: #a9c1e0;
+    max-width: 520px;
+    line-height: 1.6;
+}
+
+.tk-form {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.tk-form input {
+    flex: 1 1 260px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(10, 25, 47, 0.8);
+    color: #e6f1ff;
+    font-size: 15px;
+}
+
+.tk-form input:focus {
+    outline: 2px solid #38bdf8;
+}
+
+.tk-form button {
+    padding: 14px 26px;
+    border: none;
+    border-radius: 12px;
+    background: #facc15;
+    color: #0a192f;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.tk-form button:hover {
+    background: #fde047;
+}
+
+.tk-message {
+    margin-top: 16px;
+    min-height: 20px;
+    font-size: 14px;
+    color: #ff8a8a;
+}
+
+/* ---------- Result cards ---------- */
+.tk-results {
+    display: grid;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.tk-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.tk-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.tk-card h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.tk-card .tk-id {
+    color: #8ba3c7;
+    font-size: 14px;
+}
+
+.tk-badge {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.tk-badge.pending {
+    background: rgba(250, 204, 21, 0.16);
+    color: #facc15;
+}
+
+.tk-badge.approved {
+    background: rgba(34, 255, 101, 0.14);
+    color: #22ff65;
+}
+
+.tk-badge.rejected {
+    background: rgba(255, 107, 107, 0.16);
+    color: #ff6b6b;
+}
+
+.tk-badge.cancelled {
+    background: rgba(160, 174, 192, 0.16);
+    color: #a0aec0;
+}
+
+.tk-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.tk-details div span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #8ba3c7;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.tk-details div strong {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .tk-hero {
+        padding: 26px;
+    }
+
+    .tk-header {
+        padding: 16px 20px;
+    }
+}

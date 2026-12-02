@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booked Students | StudentStay</title>
+    <link rel="stylesheet" href="../admin.css">
+<script src="../sql-wasm.js"></script>
+<script src="../wasm-base64.js"></script>
+<script src="../assets/js/db.js"></script>
+</head>
+<body>
+
+<header class="admin-header">
+    <a class="admin-brand" href="../index.html" style="text-decoration:none;color:inherit;">
+        <img src="../studentstay-logo.png" alt="StudentStay logo">
+        <div>
+            <strong>Student<span>Stay</span></strong>
+            <small>Booked Students</small>
+        </div>
+    </a>
+</header>
+
+<main class="dashboard" style="display:block;">
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Students Who Have Booked</h2>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Student</th>
+                    <th>Roll No</th>
+                    <th>Phone</th>
+                    <th>Lodge</th>
+                    <th>Visit Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="bookedBody">
+                <tr><td colspan="7" class="empty-row">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+    var body = document.getElementById("bookedBody");
+    function escapeHtml(value) {
+        return String(value === null || value === undefined ? "" : value)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+    try {
+        const r = await fetch("/api/admin/bookings", { credentials: "include" });
+        const data = await r.json();
+        if (!data.success || !data.bookings || !data.bookings.length) {
+            body.innerHTML = '<tr><td colspan="7" class="empty-row">No bookings yet.</td></tr>';
+            return;
+        }
+        var html = "";
+        data.bookings.forEach(function (b) {
+            html += "<tr>";
+            html += "<td>" + escapeHtml(b.booking_id) + "</td>";
+            html += "<td>" + escapeHtml(b.student_name) + "</td>";
+            html += "<td>" + escapeHtml(b.roll_no) + "</td>";
+            html += "<td>" + escapeHtml(b.phone) + "</td>";
+            html += "<td>" + escapeHtml(b.lodge_name) + "</td>";
+            html += "<td>" + escapeHtml(b.visit_date) + "</td>";
+            html += "<td>" + escapeHtml(b.status) + "</td>";
+            html += "</tr>";
+        });
+        body.innerHTML = html;
+    } catch (e) {
+        body.innerHTML = '<tr><td colspan="7" class="empty-row">' + escapeHtml(e.message) + '</td></tr>';
+    }
+});
+</script>
+
+</body>
+</html>

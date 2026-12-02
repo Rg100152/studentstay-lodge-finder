@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings | StudentStay</title>
+
+    <link rel="stylesheet" href="mybookings.css">
+<script src="sql-wasm.js"></script>
+<script src="wasm-base64.js"></script>
+<script src="assets/js/db.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= Header ================= -->
+    <header class="mb-header">
+        <a class="mb-brand" href="index.html">
+            <img src="studentstay-logo.png" alt="StudentStay logo">
+            <div>
+                <strong>Student<span>Stay</span></strong>
+                <small>My Bookings</small>
+            </div>
+        </a>
+
+        <nav class="mb-nav">
+            <a href="index.html">Home</a>
+            <a href="lodges.html">Lodges</a>
+            <button type="button" class="mb-logout" id="mbLogout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- ================= Main ================= -->
+    <main class="mb-main">
+
+        <section class="mb-hero">
+            <div>
+                <p class="mb-eyebrow">STUDENT DASHBOARD</p>
+                <h1>My Bookings</h1>
+                <p class="mb-subtitle" id="mbWelcome">Checking your login...</p>
+            </div>
+
+            <div class="mb-summary" id="mbSummary" hidden>
+                <div>
+                    <strong id="mbTotal">0</strong>
+                    <span>Total</span>
+                </div>
+                <div>
+                    <strong id="mbPending">0</strong>
+                    <span>Pending</span>
+                </div>
+                <div>
+                    <strong id="mbApproved">0</strong>
+                    <span>Approved</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="mb-message" id="mbMessage"></div>
+
+        <section class="mb-list" id="mbList"></section>
+
+    </main>
+
+    <script src="mybookings.js"></script>
+
+</body>
+</html>
