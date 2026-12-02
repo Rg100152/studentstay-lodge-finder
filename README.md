@@ -1,147 +1,143 @@
-# StudentStay Lodge Finder
+# 🏠 StudentStay — Smart Lodge Finder for University Students
 
-A BCA practical project made with **HTML, CSS, JavaScript, Python Flask and MySQL**.
+<p align="center">
+  <img src="studentstay-logo.png" alt="StudentStay Logo" width="120">
+</p>
 
-Students can browse lodges, create an account, login, send a lodge visit
-request and track their own bookings on the **My Bookings** page. The admin
-can login and see all students and booking requests.
+<p align="center">
+  <b>A web-based portal that helps university students find safe, affordable and well-facilitated lodges near campus.</b>
+</p>
 
----
-
-## 1. Project structure
-
-```
-lodge/
-├── app.py               Flask application and all API routes
-├── config.py            MySQL connection settings
-├── init_db.py           Creates the database, tables and default admin
-├── database.sql         Same database structure for phpMyAdmin import
-├── requirements.txt     Python packages needed by the project
-│
-├── index.html           Homepage
-├── lodges.html          All lodges
-├── slogin.html          Student login / register
-├── admin.html           Admin login + dashboard
-├── mybookings.html      Student "My Bookings" page
-├── Deepak.html, Naina.html, ...   Lodge detail pages
-├── booking.js / booking.css       "Book" buttons + popup (cards and detail pages)
-├── mybookings.js / mybookings.css Student booking history
-├── admin.js / admin.css           Admin panel
-│
-└── *.jpg, *.jpeg, *.png, *.css, *.js   Original website files
-```
+<p align="center">
+  <a href="https://rg100152.github.io/studentstay-lodge-finder/"><img src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue?style=for-the-badge" alt="Live Demo"></a>
+  <img src="https://img.shields.io/badge/BCA-Project-success?style=for-the-badge" alt="BCA Project">
+  <img src="https://img.shields.io/badge/Python-Flask-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python Flask">
+  <img src="https://img.shields.io/badge/SQL.js-SQLite-orange?style=for-the-badge" alt="SQL.js">
+</p>
 
 ---
 
-## 2. How to run the project
+## ✨ Features
 
-### Step 1 - Start MySQL
+### For Students
+- 🏘️ Browse all nearby lodges with photos, rent, facilities and address
+- 📝 Register & login (smart roll-number rule: 1st Year → N/A, 2nd/3rd/4th → mandatory)
+- 📅 Book a lodge visit online (auto-generated Booking ID like `BK-101`)
+- 🔎 Track booking status by Booking ID or phone number
 
-Start MySQL from XAMPP (or your normal MySQL service).
+### For Lodge Owners
+- 🔐 Password-protected dashboard
+- ✅ Approve / ❌ Reject student booking requests
 
-### Step 2 - Install Python packages
+### For Admin / Viva Demo
+- 🗄️ Live Database Viewer (students & bookings tables)
+- 💻 Live SQL Console (run real SQL queries)
+- 📤 Export `.SQL` / 📥 Import `.SQL` for portability
+- ⚡ Zero-installation mode (SQL.js) **or** Python/Flask backend mode
+
+---
+
+## 🖼️ Screenshots
+
+| Home Page | Lodges List |
+|---|---|
+| ![Home](screenshots/index.png) | ![Lodges](screenshots/lodges.png) |
+
+| Lodge Detail & Booking | Student Login |
+|---|---|
+| ![Lodge Detail](screenshots/Deepak.png) | ![Login](screenshots/slogin.png) |
+
+| Booking Tracking | Owner Dashboard |
+|---|---|
+| ![Track](screenshots/track.png) | ![Owner](screenshots/owner.png) |
+
+| Database Viewer | Booked Students |
+|---|---|
+| ![Database](screenshots/database.png) | ![Booked Students](screenshots/booked-students-index.png) |
+
+| Admin Dashboard | My Bookings |
+|---|---|
+| ![Admin](screenshots/admin.png) | ![My Bookings](screenshots/mybookings.png) |
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **Database (offline):** SQL.js (SQLite compiled to WebAssembly) + localStorage
+- **Database (server mode):** Python Flask + SQLite
+- **Design:** Custom CSS, Glassmorphism, no external libraries
+
+---
+
+## 🚀 How to Run
+
+### Option A — Python/Flask backend (recommended for full features)
 
 ```bash
 pip install -r requirements.txt
-```
-
-If `pip` does not allow installation on your computer, create a virtual
-environment first:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-### Step 3 - Create the database (only the first time)
-
-```bash
-python init_db.py
-```
-
-This creates the `studentstay_db` database, all tables and a default admin.
-
-### Step 4 - Start the website
-
-```bash
+python init_db.py          # first time only
 python app.py
 ```
 
-Open **http://127.0.0.1:5000** in the browser.
+Then open **http://localhost:5000**
+
+### Option B — Zero-installation (offline, double-click)
+
+Just double-click `index.html`. It runs entirely in the browser using SQL.js — no Python, no server, no database needed.
+
+**Demo credentials**
+- Admin: `admin` / `admin123`
+- Owner: `owner` / `owner123`
 
 ---
 
-## 3. Default admin login
+## 📁 Project Structure
 
-| Field | Value |
-|---|---|
-| Username | `admin` |
-| Password | `admin123` |
-
-Open `admin.html` from the website (there is an **Admin** link in the
-homepage menu).
-
----
-
-## 4. Database settings
-
-Edit `config.py` if your MySQL settings are different:
-
-```python
-DB_HOST = "127.0.0.1"
-DB_PORT = 3306
-DB_USER = "root"
-DB_PASSWORD = ""
-DB_NAME = "studentstay_db"
+```
+├── index.html              # Home page
+├── lodges.html             # All lodges
+├── slogin.html             # Student login / register
+├── track.html              # Track booking
+├── owner.html              # Owner dashboard
+├── admin.html              # Admin dashboard
+├── database.html           # DB viewer + SQL console
+├── mybookings.html         # Student bookings
+├── booked-students/        # Booked students folder
+├── assets/js/              # Frontend + DB layer
+├── app.py                  # Flask backend
+├── config.py / init_db.py  # Backend config
+├── database/schema.sql     # SQLite schema
+├── screenshots/            # App screenshots
+├── Project_Report.docx     # Full BCA project report
+└── README.md
 ```
 
-You can also use environment variables without editing the file:
+---
 
-```bash
-DB_PORT=3307 DB_PASSWORD=mypassword python app.py
-```
+## 🗄️ Database Schema
+
+**students** — `id, full_name, year, roll_no, email, password, created_at`
+
+**bookings** — `id, booking_id, student_name, roll_no, phone, lodge_name, visit_date, status`
 
 ---
 
-## 5. Main API routes
+## 🔒 Security
 
-| Method | Route | Purpose |
-|---|---|---|
-| POST | `/api/register` | Create a student account |
-| POST | `/api/login` | Student login |
-| POST | `/api/logout` | Student logout |
-| GET | `/api/me` | Current logged-in student |
-| POST | `/api/book` or `/api/bookings` | Send a lodge visit request |
-| GET | `/api/track/<query>` | Track a booking by Booking ID or Roll Number |
-| GET | `/api/my-bookings` | Student's own booking requests |
-| POST | `/api/my-bookings/<id>/cancel` | Student cancels a pending booking |
-| POST | `/api/admin/login` or `/api/owner/login` | Admin / owner login |
-| GET | `/api/admin/stats` | Dashboard numbers |
-| GET | `/api/admin/students` | List all students |
-| GET | `/api/admin/bookings` | List all bookings |
-| POST | `/api/admin/bookings/<id>/status` | Update booking status |
-| DELETE | `/api/admin/bookings/<id>` | Delete a booking |
-| GET | `/api/owner/bookings` | Owner's booking list (optional `?lodge=`) |
-| POST | `/api/owner/update-status` | Owner approves or rejects a booking |
+- Parameterized SQL queries (no SQL injection)
+- `escapeHTML()` sanitization (XSS protection)
+- Owner password protection
+- No server-side exposure in offline mode
 
 ---
 
-## 6. Security notes (useful for viva)
+## 👨‍💻 Author
 
-- Passwords are stored as **hashes** using `werkzeug.security`, never as plain text.
-- All SQL queries use **parameter placeholders** (`%s`) to prevent SQL injection.
-- Admin API routes check the **Flask session** before returning data.
-- The static file route only allows safe file types (`.html`, `.css`, `.js`, images).
+**Rg100152** — BCA Project, VBSPU Jaunpur
 
 ---
 
-## 7. If something does not work
+## 📜 License
 
-| Problem | Solution |
-|---|---|
-| `Access denied for user 'root'` | Set the correct `DB_PASSWORD` in `config.py` |
-| `Can't connect to MySQL server` | Start MySQL from XAMPP / services |
-| `Unknown database 'studentstay_db'` | Run `python init_db.py` |
-| Booking popup says "Could not reach the server" | Start the project with `python app.py`, do not open HTML files directly |
-| Port 5000 already in use | Change the port in `app.py` (`app.run(..., port=5001)`) |
+This project is for educational purposes. Feel free to use and modify.
