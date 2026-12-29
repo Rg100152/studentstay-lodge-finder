@@ -17,26 +17,20 @@ document.addEventListener("DOMContentLoaded", function () {
     // Only lodge detail pages have a ".lodge-title" block. This check
     // stops the homepage <h1> ("Find the Best Lodge...") from being
     // used as a lodge name.
-    const titleElement = document.querySelector(".lodge-title h1");
+    const titleElement = document.querySelector(".lodge-title h1") || document.querySelector(".lodge-info h1");
     const detailLodgeName = titleElement ? titleElement.textContent.trim() : "";
 
     // ---------- 2. Load the popup stylesheet ----------
-    if (!document.querySelector('link[href="booking.css"]')) {
+    if (!document.querySelector('link[href="css/booking.css"]')) {
         const styleLink = document.createElement("link");
         styleLink.rel = "stylesheet";
-        styleLink.href = "booking.css";
+        styleLink.href = "css/booking.css";
         document.head.appendChild(styleLink);
     }
 
     // ---------- 3. Build the button + popup HTML ----------
     const wrapper = document.createElement("div");
     wrapper.innerHTML = `
-        ${detailLodgeName ? `
-        <button type="button" class="ssb-open-btn" id="ssbOpenBtn">
-             Book Visit
-        </button>
-        ` : ""}
-
         <div class="ssb-overlay" id="ssbOverlay">
             <div class="ssb-modal" role="dialog" aria-modal="true">
                 <button type="button" class="ssb-close" id="ssbCloseBtn"
@@ -97,6 +91,35 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
     document.body.appendChild(wrapper);
 
+    // Inject clean themed action buttons into the lodge details panel.
+    if (detailLodgeName) {
+        const lodgeTitle = document.querySelector(".lodge-title") || document.querySelector(".lodge-info");
+        if (lodgeTitle && !document.getElementById("ssbOpenBtn")) {
+            const actions = document.createElement("div");
+            actions.className = "lodge-actions";
+
+            const bookBtn = document.createElement("button");
+            bookBtn.type = "button";
+            bookBtn.id = "ssbOpenBtn";
+            bookBtn.className = "btn-primary";
+            bookBtn.textContent = "Book a Visit";
+            actions.appendChild(bookBtn);
+
+            const phoneSource = (document.querySelector(".owner-badge") && document.querySelector(".owner-badge").textContent) ||
+                (document.querySelector(".lodge-title .sub") && document.querySelector(".lodge-title .sub").textContent) || "";
+            const phoneMatch = phoneSource.match(/\d{10}/);
+            if (phoneMatch) {
+                const callLink = document.createElement("a");
+                callLink.href = "tel:" + phoneMatch[0];
+                callLink.className = "btn-outline";
+                callLink.textContent = "Call Owner";
+                actions.appendChild(callLink);
+            }
+
+            lodgeTitle.appendChild(actions);
+        }
+    }
+
     // ---------- 4. Get the elements ----------
     const overlay = document.getElementById("ssbOverlay");
     const openBtn = document.getElementById("ssbOpenBtn");
@@ -115,6 +138,41 @@ document.addEventListener("DOMContentLoaded", function () {
     // Do not allow past dates in the date picker.
     const today = new Date().toISOString().split("T")[0];
     dateInput.min = today;
+
+    function validateBookingForm(data) {
+        const errors = [];
+        const name = String(data.student_name || "").trim();
+        if (name.length < 3) {
+            errors.push("Full name must be at least 3 characters.");
+        }
+        if (name && !/^[a-zA-Z\s.]+$/.test(name)) {
+            errors.push("Full name can only contain letters, spaces and dots.");
+        }
+        const phone = String(data.phone || "").trim();
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+            errors.push("Enter a valid 10-digit Indian mobile number.");
+        }
+        if (!data.visit_date) {
+            errors.push("Please select a visit date.");
+        } else {
+            const todayDate = new Date();
+            todayDate.setHours(0, 0, 0, 0);
+            const selected = new Date(data.visit_date);
+            if (selected < todayDate) {
+                errors.push("Visit date cannot be in the past.");
+            }
+        }
+        const roll = String(data.roll_no || "").trim();
+        if (roll && roll.toUpperCase() !== "N/A") {
+            if (roll.length < 3) {
+                errors.push("Roll number must be at least 3 characters.");
+            }
+            if (!/^[a-zA-Z0-9\-\/]+$/.test(roll)) {
+                errors.push("Roll number format is invalid.");
+            }
+        }
+        return errors;
+    }
 
     // ---------- 5. Open / close the popup ----------
     function openPopup(lodgeName, roomType) {
@@ -230,6 +288,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!booking.lodge_name) {
             messageBox.textContent = "Please choose a lodge first.";
+            messageBox.className = "ssb-message ssb-error";
+            return;
+        }
+
+        const validationErrors = validateBookingForm(booking);
+        if (validationErrors.length) {
+            messageBox.textContent = validationErrors.join(" ");
             messageBox.className = "ssb-message ssb-error";
             return;
         }

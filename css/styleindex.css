@@ -119,22 +119,127 @@ button {
 }
 .hero {
   position: relative;
-  padding: 42px 2.5% 18px;
-  min-height: 345px;
-  overflow: hidden;
-  background: linear-gradient(90deg, rgba(1, 11, 18, 0.98) 0%, rgba(1, 14, 25, 0.88) 42%, rgba(1, 14, 25, 0.35) 100%), radial-gradient(circle at 80% 20%, #253a55, #06111d 65%);
+  isolation: isolate;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 20px;
+  color: #ffffff;
+
+  background-image: url("vbspu.png");
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+  background-color: #14532d;
   border-bottom: 1px solid #0a83c1;
 }
 
-.hero:after {
-  content: "";
-  position: absolute;
-  right: -5%;
-  top: -20%;
-  width: 58%;
-  height: 140%;
-  background: linear-gradient(130deg, transparent 25%, rgba(0, 220, 255, 0.07), transparent 70%);
-  transform: rotate(-8deg);
+
+.hero-overlay {
+  width: 100%;
+  padding: 60px 20px;
+  background: transparent;
+  text-align: center;
+  color: #fff;
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+}
+
+.hero-kicker {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: #d6e2d8;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.hero-sub {
+  margin: 0 auto 24px;
+  max-width: 560px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #e6ece7;
+}
+
+.hero-search {
+  display: flex;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto 16px;
+}
+
+.hero-search input {
+  flex: 1;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f2933;
+  font-size: 0.95rem;
+}
+
+.hero-search button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 4px;
+  background: #14532d;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.hero-search button:hover {
+  background: #0f3d22;
+}
+
+.hero-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-links a {
+  padding: 9px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  font-size: 0.9rem;
+  text-decoration: none;
+  background: rgba(9, 22, 16, 0.35);
+}
+
+.hero-links a:hover {
+  background: rgba(9, 22, 16, 0.6);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 420px;
+    padding: 40px 16px;
+    background-position: center 35%;
+  }
+
+  .hero-search {
+    flex-direction: column;
+  }
+
+  .hero-search button {
+    width: 100%;
+  }
 }
 
 .hero-copy {
@@ -174,10 +279,18 @@ button {
   flex: 1;
 }
 
+.hero-kicker {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: #d6e2d8;
+}
+
 .hero-title h1 {
   font-size: 49px;
   line-height: 1.04;
   margin-bottom: 10px;
+  color: #ffffff;
 }
 
 .hero-title h1 span {
@@ -187,6 +300,7 @@ button {
 .hero-title p {
   font-size: 18px;
   font-weight: 600;
+  color: #e6ece7;
 }
 
 .hero-title p b {
@@ -860,4 +974,118 @@ footer {
   .footer-links {
     flex-wrap: wrap;
   }
+}
+/* Force VBSPU gate image in hero */
+.hero,
+.hero-section,
+#hero,
+section:first-of-type {
+  background-image: url("./vbspu.png") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* ===== StudentStay Hero — VBSPU Gate Background ===== */
+.hero,
+.hero-section,
+header.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 20px;
+  color: #fff;
+  background-image: url("vbspu.png") !important;
+  background-size: cover !important;
+  background-position: center 40% !important;
+  background-repeat: no-repeat !important;
+  background-color: #0f2a1d;
+  overflow: hidden;
+  border-bottom: 3px solid #d4a017;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 20, 14, 0.78) 0%,
+    rgba(8, 20, 14, 0.55) 55%,
+    rgba(8, 20, 14, 0.80) 100%
+  );
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero-search {
+  display: flex;
+  gap: 10px;
+  max-width: 540px;
+  margin: 22px auto 18px;
+  padding: 8px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+
+.hero-search input {
+  flex: 1;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.hero-search button {
+  padding: 12px 20px;
+  background: #1b6b3a;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero-search button:hover {
+  background: #14522c;
+}
+
+.hero-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-links a {
+  padding: 10px 16px;
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,0.6);
+  color: #fff;
+  background: rgba(0,0,0,0.28);
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.hero-links a:hover {
+  background: rgba(0,0,0,0.5);
+  border-color: #d4a017;
+}
+
+@media (max-width: 640px) {
+  .hero { min-height: 420px; padding: 44px 16px; background-position: center 30% !important; }
+  .hero-search { flex-direction: column; }
+  .hero-search button { width: 100%; }
 }

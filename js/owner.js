@@ -17,6 +17,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const dashboard = document.getElementById("ownerDashboard");
     const loginForm = document.getElementById("ownerLoginForm");
     const loginMessage = document.getElementById("ownerLoginMessage");
+    const registerForm = document.getElementById("ownerRegisterForm");
+    const registerMessage = document.getElementById("ownerRegisterMessage");
+    const ownerTabs = document.querySelectorAll(".ow-tab");
     const logoutBtn = document.getElementById("ownerLogout");
     const refreshBtn = document.getElementById("ownerRefresh");
     const lodgeFilter = document.getElementById("ownerLodgeFilter");
@@ -87,6 +90,21 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .catch(showLogin);
 
+    // ---------- Tab switching ----------
+    ownerTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+            ownerTabs.forEach(function (item) { item.classList.remove("active"); });
+            tab.classList.add("active");
+            if (tab.dataset.tab === "register") {
+                loginForm.style.display = "none";
+                registerForm.style.display = "block";
+            } else {
+                registerForm.style.display = "none";
+                loginForm.style.display = "block";
+            }
+        });
+    });
+
     // ---------- Login ----------
     loginForm.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -119,6 +137,49 @@ document.addEventListener("DOMContentLoaded", function () {
                 loginMessage.style.color = "#ff6b6b";
             });
     });
+
+    // ---------- Register ----------
+    if (registerForm) {
+        registerForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const username = document.getElementById("ownerRegUsername").value.trim();
+            const password = document.getElementById("ownerRegPassword").value;
+
+            registerMessage.textContent = "Please wait...";
+            registerMessage.style.color = "#38bdf8";
+
+            api("/api/owner/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username: username, password: password })
+            })
+                .then(function (result) {
+                    if (result.data.success) {
+                        registerMessage.textContent = "";
+                        registerForm.reset();
+                        if (result.data.admin) {
+                            showDashboard(result.data.admin.username);
+                        } else {
+                            // Switch back to login tab.
+                            ownerTabs.forEach(function (t) { t.classList.remove("active"); });
+                            ownerTabs[0].classList.add("active");
+                            registerForm.style.display = "none";
+                            loginForm.style.display = "block";
+                        }
+                    } else {
+                        registerMessage.textContent =
+                            result.data.message || "Registration failed.";
+                        registerMessage.style.color = "#ff6b6b";
+                    }
+                })
+                .catch(function () {
+                    registerMessage.textContent =
+                        "Could not reach the database. Please refresh the page.";
+                    registerMessage.style.color = "#ff6b6b";
+                });
+        });
+    }
 
     // ---------- Logout ----------
     logoutBtn.addEventListener("click", function () {

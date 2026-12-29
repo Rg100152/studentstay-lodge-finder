@@ -87,8 +87,7 @@ Then open **http://localhost:5000**
 Just double-click `index.html`. It runs entirely in the browser using SQL.js — no Python, no server, no database needed.
 
 **Demo credentials**
-- Admin: `admin` / `admin123`
-- Owner: `owner` / `owner123`
+- Admin/owner accounts are seeded on first run. Override the defaults with the `ADMIN_PASSWORD` and `OWNER_PASSWORD` environment variables before running `init_db.py`.
 
 ---
 
@@ -128,6 +127,7 @@ Just double-click `index.html`. It runs entirely in the browser using SQL.js —
 - Parameterized SQL queries (no SQL injection)
 - `escapeHTML()` sanitization (XSS protection)
 - Owner password protection
+- Default admin/owner credentials are for local demo only; override with ADMIN_PASSWORD and OWNER_PASSWORD
 - No server-side exposure in offline mode
 
 ---

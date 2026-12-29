@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StudentStay Lodge Finder</title>
-  <link rel="stylesheet" href="styleindex.css">
-<script src="sql-wasm.js"></script>
-<script src="wasm-base64.js"></script>
+  <link rel="stylesheet" href="css/styleindex.css">
+<script src="js/sql-wasm.js"></script>
+<script src="js/wasm-base64.js"></script>
 <script src="assets/js/db.js"></script>
+  <link rel="icon" href="studentstay-logo.png" type="image/png">
 </head>
 <body>
 
@@ -34,58 +35,29 @@
 
 <main id="home">
 
-<section class="hero">
-  <div class="hero-copy">
-    <div class="student-splash">BEST<br><b>LODGE</b><br><em>FOR STUDENTS</em></div>
+<section class="hero" role="banner" aria-label="Veer Bahadur Singh Purvanchal University gate, Jaunpur">
+  <div class="hero-overlay">
+    <p class="hero-kicker">Veer Bahadur Singh Purvanchal University, Jaunpur</p>
+    <h1>Find a lodge near VBSPU</h1>
+    <p class="hero-sub">
+      Monthly rent, room type and owner contact details for lodges around campus.
+      Book a visit online and track your request.
+    </p>
 
-    <div class="hero-title">
-      <h1>Find the <span>Best Lodge</span><br>Near Your University</h1>
-      <p>Affordable <b>|</b> Safe <b>|</b> Comfortable <b>|</b> Student Friendly</p>
+    <form class="hero-search" id="heroSearch" role="search">
+      <input
+        type="search"
+        id="heroSearchInput"
+        placeholder="Search lodge name or area"
+        aria-label="Search lodges"
+      />
+      <button type="submit">Search lodges</button>
+    </form>
+
+    <div class="hero-links">
+      <a href="lodges.html" class="btn-secondary">View all lodges</a>
+      <a href="track.html" class="btn-secondary">Track a booking</a>
     </div>
-
-    <div class="slogan">RIGHT LODGE<br><span>BRIGHT FUTURE</span></div>
-  </div>
-
-  <div class="search-panel">
-    <div class="search-field">
-      <i></i>
-      <div><label>Location</label><strong>Near University</strong></div>
-    </div>
-
-    <div class="search-field">
-      <i>Rs</i>
-      <div><label>Max Rent</label>
-          <select id="maxRent">
-            <option value="5000">Rs 5,000 / month</option>
-            <option value="4000">Rs 4,000 / month</option>
-            <option value="3000">Rs 3,000 / month</option>
-            <option value="2000">Rs 2,000 / month</option>
-            <option value="1500">Rs 1,500 / month</option>
-            <option value="1200">Rs 1,200 / month</option>
-         </select>
-      </div>
-    </div>
-
-    <div class="search-field">
-      <i></i>
-      <div><label>Room Type</label>
-        <select id="roomType">
-           <option value="Any">Any</option>
-           <option value="Single">Single Occupancy</option>
-           <option value="Double">Double Occupancy</option>
-           <option value="Flat">Flat</option>
-        </select>
-      </div>
-    </div>
-    <button class="search-button" id="searchButton">
-     &nbsp; Search Lodges</button>
-  </div>
-
-  <div class="benefits">
-    <span class="green"></span> Verified Listings
-    <span class="pink"></span> Student Friendly
-    <span class="orange">Rs</span> Affordable Prices
-    <span class="cyan"></span> Nearby Locations
   </div>
 </section>
 
@@ -94,7 +66,7 @@
     <div class="section-head">
       <div>
         <h2> &nbsp; Popular Lodges</h2>
-        <p>Top rated and most searched lodges near the university</p>
+        <p>Lodges listed near campus</p>
       </div>
       <a href="lodges.html" class="view-all">View All Lodges </a>
     </div>
@@ -108,7 +80,7 @@
         <div class="card-body">
           <h3>Naina Lodge</h3>
           <div class="price-line">
-            <div><strong>Rs1700</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <div><strong>Rs 1700</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
             <button><a href="Naina.html">View Details </a></button>
           </div>
         </div>
@@ -122,7 +94,7 @@
         <div class="card-body">
           <h3>Havaldar Lodge</h3>
           <div class="price-line">
-            <div><strong>Rs1200</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <div><strong>Rs 1200</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
             <button><a href="Havaldar.html">View Details </a></button>
           </div>
         </div>
@@ -136,7 +108,7 @@
         <div class="card-body">
           <h3>Sahab Raj Singh Lodge</h3>
           <div class="price-line">
-            <div><strong>Rs1700</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
+            <div><strong>Rs 1700</strong> <small>/ month</small><em>(Single Occupancy)</em></div>
             <button><a href="Sahab.html">View Details </a></button>
           </div>
         </div>
@@ -153,9 +125,9 @@
 </section>
 
 <section class="about" id="about">
-  <p class="eyebrow">ABOUT STUDENTSTAY</p>
-  <h2>Better Stay, <span>Brighter Future.</span></h2>
-  <p>StudentStay helps students coming from different districts find affordable, comfortable and nearby accommodation around their university.</p>
+  <p class="eyebrow">About StudentStay</p>
+  <h2>About StudentStay</h2>
+  <p>StudentStay lists lodges around the university with monthly rent, room type, facilities and owner contact number. Students can book a visit online and check booking status.</p>
 </section>
 
 </main>
@@ -166,10 +138,9 @@
     <div><strong>Student<span>Stay</span></strong><small>Find Your Perfect Lodge</small></div>
   </div>
   <div class="footer-links"><b>Quick Links</b><a href="#home">Home</a><a href="#lodges">Find Lodges</a><a href="mybookings.html">My Bookings</a><a href="track.html">Track Booking</a><a href="owner.html">Owner</a><a href="#about">About</a><a href="#help">Help</a><a href="admin.html">Admin</a></div>
-  <div class="social"><b>Follow Us</b><div><span>f</span><span></span><span></span><span></span><span></span></div></div>
   <small> Raj, Risabh,pankaj,Vivek.</small>
 </footer>
-<script src="index.js"></script>
-<script src="booking.js"></script>
+<script src="js/index.js"></script>
+<script src="js/booking.js"></script>
 </body>
 </html>

@@ -2,6 +2,12 @@ import os
 import sqlite3
 import hashlib
 
+try:
+    from werkzeug.security import generate_password_hash as _wp_hash
+    _HAS_WERKZEUG = True
+except Exception:  # pragma: no cover
+    _HAS_WERKZEUG = False
+
 from config import DATABASE_PATH
 
 def get_db():
@@ -44,10 +50,16 @@ def init_db():
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
     """)
-    # seed default admins
+    # seed default admins (overridable via env vars)
     def hash_pw(p):
+        if _HAS_WERKZEUG:
+            return _wp_hash(p, method="pbkdf2:sha256")
         return hashlib.sha256(p.encode()).hexdigest()
-    for username, password in [("admin", "admin123"), ("owner", "owner123")]:
+    admin_user = os.environ.get("ADMIN_USERNAME", "admin")
+    admin_pass = os.environ.get("ADMIN_PASSWORD", "admin123")
+    owner_user = os.environ.get("OWNER_USERNAME", "owner")
+    owner_pass = os.environ.get("OWNER_PASSWORD", "owner123")
+    for username, password in [(admin_user, admin_pass), (owner_user, owner_pass)]:
         cur.execute("SELECT id FROM admins WHERE username = ?", (username,))
         if not cur.fetchone():
             cur.execute("INSERT INTO admins (username, password_hash) VALUES (?, ?)",

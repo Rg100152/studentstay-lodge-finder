@@ -105,6 +105,31 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        const nameValue = document.getElementById("studentName").value.trim();
+        const emailValue = document.getElementById("registerEmail").value.trim();
+        const passwordValue = document.getElementById("registerPassword").value;
+        const regMessage = document.getElementById("registerMessage");
+        const regErrors = [];
+        if (nameValue.length < 3) {
+            regErrors.push("Full name must be at least 3 characters.");
+        }
+        if (nameValue && !/^[a-zA-Z\s.]+$/.test(nameValue)) {
+            regErrors.push("Full name can only contain letters, spaces and dots.");
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+            regErrors.push("Please enter a valid email address.");
+        }
+        if (passwordValue.length < 6) {
+            regErrors.push("Password must be at least 6 characters long.");
+        }
+        if (year !== "1st Year" && rollValue && !/^[a-zA-Z0-9\-\/]+$/.test(rollValue)) {
+            regErrors.push("Roll number format is invalid.");
+        }
+        if (regErrors.length) {
+            showMessage(regMessage, regErrors.join(" "), false);
+            return;
+        }
+
         const student = {
             name: document.getElementById("studentName").value.trim(),
             year: year,

@@ -260,3 +260,41 @@
   }
 
 }
+.lodge-search {
+  max-width: 520px;
+  margin: 16px auto;
+  position: relative;
+}
+
+.lodge-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d8dee4;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.lodge-suggestions {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 1px solid #d8dee4;
+  border-radius: 4px;
+  background: #fff;
+  max-height: 240px;
+  overflow-y: auto;
+  display: none;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+
+.lodge-suggestions li {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.lodge-suggestions li:hover {
+  background: #f1f3f5;
+}

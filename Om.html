@@ -2,112 +2,50 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Ma ShardaLodge | Rooms & Rates</title>
-    <link rel="stylesheet" href="Om.css">
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
-<script src="sql-wasm.js"></script>
-<script src="wasm-base64.js"></script>
+    <title>Om Lodge | Rooms &amp; Rates</title>
+    <link rel="stylesheet" href="css/Om.css">
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="js/sql-wasm.js"></script>
+<script src="js/wasm-base64.js"></script>
 <script src="assets/js/db.js"></script>
+  <link rel="icon" href="studentstay-logo.png" type="image/png">
 </head>
-
 <body>
 
-    <main class="lodge-card">
-        <header class="lodge-header">
-            <div class="header-image">
-                <img
-                    src="Om Lodge.jpg"
-                    alt="Om Lodge"
-                >
-            </div>
-            <div class="lodge-title">
+<div class="lodge-page">
+  <div class="lodge-top">
 
-                <h1>Om Lodge</h1>
+    <!-- Left Side: Lodge Image -->
+    <div class="lodge-photo">
+      <img src="Om Lodge.jpg" alt="Om Lodge">
+    </div>
 
-                <div class="sub">
+    <!-- Right Side: Lodge Details -->
+    <div class="lodge-info">
+      <h1>Om Lodge</h1>
 
-                    <span>
-                        <i class="fas fa-user-tie"></i>
-                        Devendra Yadav
-                    </span>
+      <ul class="lodge-meta">
+        <li><strong>Owner:</strong> Devendra Yadav</li>
+        <li><strong>Phone:</strong> <a href="tel:9336979184">9336979184</a></li>
+        <li><strong>Location:</strong> Near VBSPU Campus, Jaunpur</li>
+        <li><strong>Rent:</strong> Contact owner</li>
+        <li><strong>Room Type:</strong> </li>
+        <li><strong>Facilities:</strong> Basic facilities</li>
+        <li><strong>Availability:</strong> Rooms available for visit</li>
+      </ul>
 
-                    <span>
-                        <i class="fas fa-phone-alt"></i>
-                        9336979184,9151457000
-                    </span>
+      <div class="lodge-actions">
+        <a href="#" id="ssbOpenBtn" class="btn-book">Book a Visit</a>
+        <a href="tel:9336979184" class="btn-call">Call Owner</a>
+      </div>
+    </div>
 
-                </div>
+  </div>
+</div>
 
-            </div>
-            <div class="owner-badge">
-
-                <i class="fas fa-id-card"></i>
-
-                <span>
-                    Owner: Devendra Yadav
-                </span>
-
-            </div>
-
-        </header>
-        <section class="lodge-content">
-
-            <div class="section-title">
-
-                <i class="fas fa-bed"></i>
-
-                <span>Rooms</span>
-
-            </div>
-            <div class="room-grid">
-                <article
-                    class="room-card"
-                    data-room="single"
-                >
-
-                    <div class="room-type">
-
-                        <h3>
-                            <i class="fas fa-user"></i>
-                            Single
-                        </h3>
-
-                        <div class="price-tag">
-                            Rs1,500
-                            <small>/ monthll>
-                        </div>
-
-                    </div>
-
-
-                    <div class="room-details">
-
-                        <div class="detail-group">
-
-                            <span class="detail-item">
-                                <i class="fas fa-bolt"></i>
-                                Inverter: Bulb
-                            </span>
-
-                            <span class="detail-item">
-                                <i class="fas fa-lightbulb"></i>
-                                Light: Bulb & Fan
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                      </div>
-        </section>
-    </main>
-    <script src="Om.js"></script>
-    <script src="booking.js"></script>
+    <script src="js/Om.js"></script>
+    <script src="js/booking.js"></script>
 </body>
 </html>

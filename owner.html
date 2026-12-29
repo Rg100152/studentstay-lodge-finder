@@ -6,10 +6,11 @@
 
     <title>Owner Dashboard | StudentStay</title>
 
-    <link rel="stylesheet" href="owner.css">
-<script src="sql-wasm.js"></script>
-<script src="wasm-base64.js"></script>
+    <link rel="stylesheet" href="css/owner.css">
+<script src="js/sql-wasm.js"></script>
+<script src="js/wasm-base64.js"></script>
 <script src="assets/js/db.js"></script>
+  <link rel="icon" href="studentstay-logo.png" type="image/png">
 </head>
 
 <body>
@@ -36,10 +37,15 @@
 
     <!-- ================= Owner login ================= -->
     <section class="ow-login" id="ownerLogin">
-        <h1>Owner Login</h1>
+        <h1>Owner Access</h1>
         <p class="ow-subtitle">
-            Only the lodge owner can see student requests and approve them.
+            Login or create an owner account to manage student requests.
         </p>
+
+        <div class="ow-tabs">
+            <button type="button" class="ow-tab active" data-tab="login">Login</button>
+            <button type="button" class="ow-tab" data-tab="register">Create Account</button>
+        </div>
 
         <form id="ownerLoginForm">
             <div class="ow-field">
@@ -55,6 +61,22 @@
             <button type="submit" class="ow-primary">Login</button>
 
             <p class="ow-message" id="ownerLoginMessage"></p>
+        </form>
+
+        <form id="ownerRegisterForm" style="display:none;">
+            <div class="ow-field">
+                <label for="ownerRegUsername">Username</label>
+                <input type="text" id="ownerRegUsername" placeholder="Choose a username" required>
+            </div>
+
+            <div class="ow-field">
+                <label for="ownerRegPassword">Password</label>
+                <input type="password" id="ownerRegPassword" placeholder="Minimum 6 characters" minlength="6" required>
+            </div>
+
+            <button type="submit" class="ow-primary">Create Account</button>
+
+            <p class="ow-message" id="ownerRegisterMessage"></p>
         </form>
     </section>
 
@@ -126,7 +148,7 @@
 
     <div class="ow-toast" id="ownerToast"></div>
 
-    <script src="owner.js"></script>
+    <script src="js/owner.js"></script>
 
 </body>
 </html>

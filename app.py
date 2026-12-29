@@ -3,6 +3,12 @@ import sqlite3
 import hashlib
 from flask import Flask, request, jsonify, session, send_from_directory
 
+try:
+    from werkzeug.security import generate_password_hash as _wp_hash, check_password_hash as _wp_check
+    _HAS_WERKZEUG = True
+except Exception:  # pragma: no cover
+    _HAS_WERKZEUG = False
+
 from config import DATABASE_PATH, SECRET_KEY
 
 app = Flask(__name__, static_folder=".", static_url_path="")
@@ -14,7 +20,22 @@ def get_db():
     return conn
 
 def hash_password(password):
+    if _HAS_WERKZEUG:
+        return _wp_hash(password, method="pbkdf2:sha256")
     return hashlib.sha256(password.encode()).hexdigest()
+
+def check_password(stored, password):
+    """Verify a password against a stored hash (supports werkzeug and legacy sha256)."""
+    if stored is None:
+        return False
+    stored = str(stored)
+    if _HAS_WERKZEUG and stored.startswith("pbkdf2:"):
+        try:
+            return _wp_check(stored, password)
+        except Exception:
+            return False
+    # Legacy SHA-256 (and unsalted) fallback
+    return hashlib.sha256(password.encode()).hexdigest() == stored
 
 def rows_to_list(rows):
     return [dict(row) for row in rows]
@@ -86,7 +107,7 @@ def login():
                 (login_id.lower(), login_id))
     row = cur.fetchone()
     conn.close()
-    if not row or hash_password(password) != row["password"]:
+    if not row or not check_password(row["password"], password):
         return jsonify(success=False, message="Invalid email/roll number or password."), 401
 
     student = dict(row)
@@ -204,10 +225,35 @@ def admin_login():
     cur.execute("SELECT id, username, password_hash FROM admins WHERE username = ?", (username,))
     row = cur.fetchone()
     conn.close()
-    if not row or hash_password(password) != row["password_hash"]:
+    if not row or not check_password(row["password_hash"], password):
         return jsonify(success=False, message="Invalid admin username or password."), 401
     session["admin"] = {"id": row["id"], "username": row["username"]}
     return jsonify(success=True, message="Admin login successful.", admin={"id": row["id"], "username": row["username"]})
+
+@app.route("/api/owner/register", methods=["POST"])
+@app.route("/api/admin/register", methods=["POST"])
+def admin_register():
+    data = request.get_json() or {}
+    username = str(data.get("username") or "").strip()
+    password = str(data.get("password") or "").strip()
+    if not username or not password:
+        return jsonify(success=False, message="Please enter username and password."), 400
+    if len(password) < 6:
+        return jsonify(success=False, message="Password must be at least 6 characters long."), 400
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT id FROM admins WHERE username = ?", (username,))
+    if cur.fetchone():
+        conn.close()
+        return jsonify(success=False, message="This username is already taken."), 409
+    cur.execute("INSERT INTO admins (username, password_hash) VALUES (?, ?)",
+                (username, hash_password(password)))
+    conn.commit()
+    cur.execute("SELECT id, username FROM admins WHERE username = ?", (username,))
+    admin = dict(cur.fetchone())
+    conn.close()
+    session["admin"] = {"id": admin["id"], "username": admin["username"]}
+    return jsonify(success=True, message="Account created successfully.", admin={"id": admin["id"], "username": admin["username"]})
 
 @app.route("/api/admin/logout", methods=["POST"])
 def admin_logout():
@@ -356,6 +402,8 @@ def owner_update_status():
 @app.route("/api/sql", methods=["POST"])
 def run_sql():
     admin = session.get("admin")
+    if not admin:
+        return jsonify(success=False, message="Please login as admin."), 401
     data = request.get_json() or {}
     sql = str(data.get("sql") or "").strip()
     if not sql:
@@ -380,6 +428,9 @@ def run_sql():
 
 @app.route("/api/export")
 def export_db():
+    admin = session.get("admin")
+    if not admin:
+        return jsonify(success=False, message="Please login as admin."), 401
     conn = get_db()
     cur = conn.cursor()
     tables = ["students", "bookings", "admins"]

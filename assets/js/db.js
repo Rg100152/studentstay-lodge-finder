@@ -400,6 +400,43 @@
             });
         }
 
+        /* ---------- Admin / owner register ---------- */
+        if ((path === "/api/owner/register" || path === "/api/admin/register") && method === "POST") {
+            const username = String(body.username || "").trim();
+            const password = String(body.password || "").trim();
+
+            if (!username || !password) {
+                return json({ success: false, message: "Please enter username and password." }, 400);
+            }
+            if (password.length < 6) {
+                return json({ success: false, message: "Password must be at least 6 characters long." }, 400);
+            }
+
+            const existing = oneRow(
+                "SELECT id FROM admins WHERE username = ?",
+                [username]
+            );
+            if (existing) {
+                return json({ success: false, message: "This username is already taken." }, 409);
+            }
+
+            const passwordHash = await hashPassword(password);
+            runSql("INSERT INTO admins (username, password_hash) VALUES (?, ?)",
+                [username, passwordHash]);
+
+            const admin = oneRow(
+                "SELECT id, username FROM admins WHERE username = ?",
+                [username]
+            );
+            setAdminSession({ id: admin.id, username: admin.username });
+
+            return json({
+                success: true,
+                message: "Account created successfully.",
+                admin: { id: admin.id, username: admin.username }
+            });
+        }
+
         /* ---------- Admin / owner login ---------- */
         if ((path === "/api/admin/login" || path === "/api/owner/login") && method === "POST") {
             const username = String(body.username || "").trim();

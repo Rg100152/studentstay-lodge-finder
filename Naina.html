@@ -2,211 +2,50 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Naina Lodge | Rooms & Rates</title>
-    <link rel="stylesheet" href="Naina.css">
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
-<script src="sql-wasm.js"></script>
-<script src="wasm-base64.js"></script>
+    <title>Naina Lodge | Rooms &amp; Rates</title>
+    <link rel="stylesheet" href="css/Naina.css">
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="js/sql-wasm.js"></script>
+<script src="js/wasm-base64.js"></script>
 <script src="assets/js/db.js"></script>
+  <link rel="icon" href="studentstay-logo.png" type="image/png">
 </head>
-
 <body>
 
-    <main class="lodge-card">
-        <header class="lodge-header">
-            <div class="header-image">
-                <img
-                    src="Naina Lodge.jpg"
-                    alt="Naina Lodge"
-                >
-            </div>
-            <div class="lodge-title">
+<div class="lodge-page">
+  <div class="lodge-top">
 
-                <h1>Naina Lodge</h1>
+    <!-- Left Side: Lodge Image -->
+    <div class="lodge-photo">
+      <img src="Naina Lodge.jpg" alt="Naina Lodge">
+    </div>
 
-                <div class="sub">
+    <!-- Right Side: Lodge Details -->
+    <div class="lodge-info">
+      <h1>Naina Lodge</h1>
 
-                    <span>
-                        <i class="fas fa-user-tie"></i>
-                        Ramkumar Prajapati
-                    </span>
+      <ul class="lodge-meta">
+        <li><strong>Owner:</strong> Ramkumar Prajapati</li>
+        <li><strong>Phone:</strong> <a href="tel:9795896165">9795896165</a></li>
+        <li><strong>Location:</strong> Near VBSPU Campus, Jaunpur</li>
+        <li><strong>Rent:</strong> ₹1,700 / month (Single), ₹2,000 / month (Double), ₹3,000 / month (Flat)</li>
+        <li><strong>Room Type:</strong> Single & Double & Flat</li>
+        <li><strong>Facilities:</strong> Inverter: Bulb, Light: Bulb & Fan, Inverter: Bulb & Fan</li>
+        <li><strong>Availability:</strong> Rooms available for visit</li>
+      </ul>
 
-                    <span>
-                        <i class="fas fa-phone-alt"></i>
-                        9795896165
-                    </span>
+      <div class="lodge-actions">
+        <a href="#" id="ssbOpenBtn" class="btn-book">Book a Visit</a>
+        <a href="tel:9795896165" class="btn-call">Call Owner</a>
+      </div>
+    </div>
 
-                </div>
+  </div>
+</div>
 
-            </div>
-            <div class="owner-badge">
-
-                <i class="fas fa-id-card"></i>
-
-                <span>
-                    Owner: Ramkumar Prajapati
-                </span>
-
-            </div>
-
-        </header>
-        <section class="lodge-content">
-
-            <div class="section-title">
-
-                <i class="fas fa-bed"></i>
-
-                <span>Rooms & Tariff</span>
-
-            </div>
-            <div class="room-grid">
-                <article
-                    class="room-card"
-                    data-room="single"
-                >
-
-                    <div class="room-type">
-
-                        <h3>
-                            <i class="fas fa-user"></i>
-                            Single
-                        </h3>
-
-                        <div class="price-tag">
-                            Rs1,700
-                            <small>/ month</small>
-                        </div>
-
-                    </div>
-
-
-                    <div class="room-details">
-
-                        <div class="detail-group">
-
-                            <span class="detail-item">
-                                <i class="fas fa-bolt"></i>
-                                Inverter: Bulb
-                            </span>
-
-                            <span class="detail-item">
-                                <i class="fas fa-lightbulb"></i>
-                                Light: Bulb & Fan
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-                <article
-                    class="room-card"
-                    data-room="double"
-                >
-
-                    <div class="room-type">
-
-                        <h3>
-                            <i class="fas fa-user-friends"></i>
-                            Double
-                        </h3>
-
-                        <div class="price-tag">
-                            Rs2,000
-                            <small>/ month</small>
-                        </div>
-
-                    </div>
-
-
-                    <div class="room-details">
-
-                        <div class="detail-group">
-
-                            <span class="detail-item">
-                                <i class="fas fa-bolt"></i>
-                                Inverter: Bulb
-                            </span>
-
-                            <span class="detail-item">
-                                <i class="fas fa-lightbulb"></i>
-                                Light: Bulb & Fan
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <article
-                    class="room-card"
-                    data-room="Flat"
-                >
-
-                    <div class="room-type">
-
-                        <h3>
-                            <i class="fas fa-home"></i>
-                            Flat
-                        </h3>
-
-                        <div class="price-tag">
-                            Rs3,000
-                            <small>/ month</small>
-                        </div>
-
-                    </div>
-
-
-                    <div class="room-details">
-
-                        <div class="detail-group">
-
-                            <span class="detail-item">
-                                <i class="fas fa-bolt"></i>
-                                Inverter: Bulb & Fan
-                            </span>
-
-                            <span class="detail-item">
-                                <i class="fas fa-lightbulb"></i>
-                                Light: Bulb & Fan
-                            </span>
-
-                            <span class="flat-extra">
-                                <i class="fas fa-door-open"></i>
-                                Two rooms  Kitchen  Attached bathroom
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
- 
-       
-       
-
-    </main>
-
-
-    
-    <script src="Naina.js"></script>
-
-    <script src="booking.js"></script>
+    <script src="js/Naina.js"></script>
+    <script src="js/booking.js"></script>
 </body>
 </html>

@@ -108,6 +108,28 @@ body {
     line-height: 1.6;
 }
 
+.ow-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.ow-tab {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 10px;
+    background: rgba(10, 25, 47, 0.85);
+    color: #e6f1ff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.ow-tab.active {
+    background: #38bdf8;
+    color: #0a192f;
+}
+
 .ow-field {
     margin-top: 20px;
 }

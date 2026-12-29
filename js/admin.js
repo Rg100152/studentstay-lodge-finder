@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const bookingsBody = document.getElementById("bookingsBody");
     const studentsBody = document.getElementById("studentsBody");
     const toast = document.getElementById("toast");
+    let currentBookings = [];
 
     // ---------- Small helpers ----------
     function escapeHtml(value) {
@@ -190,6 +191,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // ---------- Render bookings table ----------
     function renderBookings(bookings) {
+        currentBookings = bookings || [];
         if (!bookings.length) {
             bookingsBody.innerHTML =
                 '<tr><td colspan="11" class="empty-row">No booking requests yet.</td></tr>';
@@ -286,15 +288,19 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!button) return;
 
         const bookingId = button.dataset.delete;
+        const booking = currentBookings.find(function (item) {
+            return String(item.id) === String(bookingId);
+        });
+        const displayId = booking ? booking.booking_id : ("#" + bookingId);
 
-        if (!confirm("Delete booking #" + bookingId + "? This cannot be undone.")) {
+        if (!confirm("Delete booking " + displayId + "? This cannot be undone.")) {
             return;
         }
 
         api("/api/admin/bookings/" + bookingId, { method: "DELETE" })
             .then(function (result) {
                 if (result.data.success) {
-                    showToast("Booking #" + bookingId + " deleted.");
+                    showToast("Booking " + displayId + " deleted.");
                     loadDashboard();
                 } else {
                     showToast(result.data.message || "Delete failed.", true);
