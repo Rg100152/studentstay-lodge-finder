@@ -731,6 +731,9 @@ button {
   text-align: center;
   margin: 20px auto;
   padding: 55px 20px;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 .eyebrow {
