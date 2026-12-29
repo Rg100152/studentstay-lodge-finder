@@ -127,7 +127,7 @@ button {
   padding: 56px 20px;
   color: #ffffff;
 
-  background-image: url("vbspu.png");
+  background-image: url("../vbspu.png");
   background-size: cover;
   background-position: center 45%;
   background-repeat: no-repeat;
@@ -980,7 +980,7 @@ footer {
 .hero-section,
 #hero,
 section:first-of-type {
-  background-image: url("./vbspu.png") !important;
+  background-image: url("../vbspu.png") !important;
   background-size: cover !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
@@ -998,7 +998,7 @@ header.hero {
   justify-content: center;
   padding: 64px 20px;
   color: #fff;
-  background-image: url("vbspu.png") !important;
+  background-image: url("../vbspu.png") !important;
   background-size: cover !important;
   background-position: center 40% !important;
   background-repeat: no-repeat !important;
