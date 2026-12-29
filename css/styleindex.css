@@ -750,8 +750,11 @@ button {
 }
 
 .about > p:last-child {
-  color: #9fb4c8;
-  font-size: 14px;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 footer {
