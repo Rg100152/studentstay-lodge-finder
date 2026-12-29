@@ -207,7 +207,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (openBtn) {
-        openBtn.addEventListener("click", function () {
+        openBtn.addEventListener("click", function (e) {
+            if (e && e.preventDefault) e.preventDefault();
             openPopup(detailLodgeName, "Any");
         });
     }
