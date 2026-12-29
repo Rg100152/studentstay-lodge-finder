@@ -734,7 +734,7 @@ button {
 }
 
 .eyebrow {
-  color: #00eaff;
+  color: #ff00cf;
   font-weight: 800;
   letter-spacing: 2px;
   font-size: 11px;
@@ -743,6 +743,7 @@ button {
 .about h2 {
   font-size: 34px;
   margin: 8px;
+  color: #ff00cf;
 }
 
 .about h2 span {
@@ -750,7 +751,7 @@ button {
 }
 
 .about > p:last-child {
-  color: #ffffff;
+  color: #ff3b3b;
   font-size: 16px;
   line-height: 1.6;
   max-width: 720px;
